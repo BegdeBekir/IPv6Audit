@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipv6audit"
+version = "1.0.0"
+description = "Find the IPv6 nobody manages: Windows clients that ask for DHCPv6 when no DHCPv6 server answers (the mitm6 condition), routers advertising on the segment (several routers, M/O flags, RDNSS), DHCPv6 servers — and whether Group Policy restricts IPv6. Listens and asks; never advertises and never answers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "ipv6", "dhcpv6", "mitm6", "router-advertisement", "ra-guard"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/IPv6Audit"
+Issues = "https://github.com/BegdeBekir/IPv6Audit/issues"
+
+[project.scripts]
+ipv6audit = "ipv6audit.cli:main"
+
+[tool.setuptools]
+packages = ["ipv6audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
