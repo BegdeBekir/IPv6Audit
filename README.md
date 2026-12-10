@@ -4,6 +4,10 @@
 
 **Find the IPv6 nobody manages: Windows clients that ask for DHCPv6 when no DHCPv6 server answers (the mitm6 condition), routers advertising on the segment (several routers, M/O flags, RDNSS), DHCPv6 servers — and whether Group Policy restricts IPv6. Listens and asks; never advertises and never answers.**
 
+![IPv6Audit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Windows prefers IPv6 and asks for a DHCPv6 configuration every time it boots or renews its IPv4 lease, even in
 networks that never deployed IPv6. If nobody answers, anyone on the segment can (mitm6): the attacker becomes the
 client's IPv6 DNS server and redirects WPAD and internal names to itself, which feeds NTLM relay to LDAP(S) and
